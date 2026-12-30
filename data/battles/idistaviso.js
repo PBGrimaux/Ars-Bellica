@@ -1,0 +1,167 @@
+// Idistaviso, 16 apr. J.-C. : Germanicus contre Arminius, sur la Weser (campagne romaine, phase Empire, 3).
+// Source unique : Tacite, Annales II, 5 à 18. Lieu inconnu, quelque part sur la rive droite de la Weser.
+// Carte : la Weser coule le long du bord ouest (rivière lente à passer, où les Germains en fuite se noient selon Tacite).
+// Au nord, la forêt de hauts arbres ; au nord-est, les hauteurs tenues par les Chérusques d'Arminius.
+// Ailes : les Chérusques chargent tôt depuis la colline (Tacite : ils se sont élancés trop tôt) ; le gros des Germains
+// attend dans la plaine puis avance ; d'autres restent à la lisière. Le joueur doit faire ce qu'a fait Germanicus :
+// prendre de flanc et à revers avec la cavalerie la charge des Chérusques, et les chasser de leur colline.
+(window.GAMEDATA=window.GAMEDATA||{troops:{},civs:[],battles:{},geo:null});
+GAMEDATA.battles.idistaviso={
+ id:'idistaviso', civ:'rome', phase:'empire', order:3,
+ name:'Idistaviso', subtitle:'Les guerres de Germanie', date:'16 apr. J.-C.', year:16,
+ place:'Germanie, sur la Weser (lieu inconnu)', histOutcome:'win',
+ sides:{player:{n:'Rome',adj:'romain',pl:'Romains',adjfp:'romaines',col:'#b8302a'},
+        enemy:{n:'Germains',adj:'germain',pl:'Germains',adjfp:'germaines',col:'#5f7a34'}},
+ currency:'deniers', budget:12500, maxUnits:20, duration:600,
+ general:'empire_a_gen_germanicus', enemyGeneral:'empire_a_gen_arminius',
+ recruit:['legionnaires','auxiliaires','archers_aux','cav_auxiliaire','empire_a_pretoriens'],
+ hist:[['legionnaires','veteran',3],['legionnaires','regulier',3],['auxiliaires','regulier',4],['archers_aux','regulier',2],['cav_auxiliaire','regulier',3],['empire_a_pretoriens','veteran',1]],
+ recruitNote:'Germanicus a huit légions, des cohortes auxiliaires gauloises et germaines, des archers à pied et à cheval, deux cohortes prétoriennes et une cavalerie d\'élite. Tacite ne donne pas de total : sans doute plusieurs dizaines de milliers d\'hommes, l\'une des plus grandes armées romaines de son temps.',
+ deploy:{x0:300,y0:600,x1:1540,y1:960},
+ sectors:['Le long de la Weser.','Au centre, face au gros des Germains.','Face à la colline des Chérusques.'],
+ suggest:'historique',
+ formations:{historique:{n:'L\'ordre de Germanicus',d:'Selon Tacite, les auxiliaires gaulois et germains en tête, puis les archers à pied, puis les légions, avec Germanicus, les prétoriens et la cavalerie d\'élite. Ici, la cavalerie est sur la droite, face à la colline : c\'est de là qu\'elle prendra les Chérusques de flanc et à revers.',
+  s:{auxiliaires:[[560,660],[720,660],[880,660],[1040,660]],
+     archers_aux:[[640,715],[960,715]],
+     legionnaires:[[560,775],[720,775],[880,775],[1040,775],[640,880],[960,880]],
+     empire_a_pretoriens:[[800,840]],
+     cav_auxiliaire:[[1250,690],[1360,740],[400,720]],
+     empire_a_gen_germanicus:[[800,915]]}}},
+ weather:{fog:null},
+ map:{
+  palette:'plaine',
+  hills:[[1270,250,240,200,55],[1480,420,160,160,30],[420,200,180,120,16],[800,40,520,80,14]],
+  rough:[[1150,380,40],[1380,330,38]],
+  forest:[[350,60,130],[600,50,140],[850,45,140],[1100,60,130],[1330,120,120],[1250,190,80],[1500,250,90]],
+  marsh:[[210,380,60],[225,820,55]],
+  river:{pts:[[190,-20],[230,240],[175,500],[235,760],[205,1020]],w:36}
+ },
+ enemy:[
+  // Gros des Germains dans la plaine
+  {type:'empire_a_germains',exp:'regulier',x:500,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:650,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:800,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:950,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:720,y:255,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_tirailleurs_germains',exp:'regulier',x:575,y:405,a:'S',wing:'plaine',form:'ligne'},
+  {type:'empire_a_tirailleurs_germains',exp:'regulier',x:875,y:405,a:'S',wing:'plaine',form:'ligne'},
+  // À la lisière de la forêt
+  {type:'empire_a_germains',exp:'regulier',x:600,y:150,a:'S',wing:'lisiere',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:900,y:150,a:'S',wing:'lisiere',form:'ligne'},
+  // Les Chérusques sur les hauteurs
+  {type:'empire_a_germains',exp:'veteran',x:1160,y:270,a:'S',wing:'cherusques',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:1310,y:270,a:'S',wing:'cherusques',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:1230,y:345,a:'S',wing:'cherusques',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:1390,y:345,a:'S',wing:'cherusques',form:'ligne'},
+  {type:'cav_germanique',exp:'regulier',x:1440,y:240,a:'S',wing:'cherusques',form:'ligne'},
+  {type:'empire_a_gen_arminius',exp:'elite',x:1260,y:190,a:'S',wing:'cherusques',form:'ligne'}],
+ wings:{
+  plaine:{visible:true, behavior:'defend', advanceAt:140, n:'le gros des Germains',
+   advanceMsg:'Le gros des Germains s\'avance dans la plaine.',
+   intel:{t:'Dans la plaine, devant toi.',d:'Le gros de la coalition d\'Arminius, précédé de jeunes tireurs de javelots.'}},
+  lisiere:{visible:true, behavior:'hold', advanceAt:260, n:'les Germains de la lisière',
+   advanceMsg:'Les Germains de la lisière sortent du bois.',
+   intel:{t:'À la lisière de la forêt, au nord.',d:'D\'autres guerriers attendent devant les arbres, en réserve.'}},
+  cherusques:{visible:true, behavior:'attack', advanceAt:50, n:'les Chérusques',
+   advanceMsg:'Les Chérusques dévalent la colline sans attendre le reste de l\'armée.',
+   intel:{t:'Sur les hauteurs, à ta droite.',d:'Les Chérusques d\'Arminius, les meilleurs guerriers de la coalition. Ils veulent charger d\'en haut.'}}},
+ generalWing:'cherusques',
+ objectives:[
+  {k:'win',p:500,n:'Briser l\'armée d\'Arminius avant 10:00'},
+  {k:'hold',x:1270,y:270,r:150,p:200,n:'Chasser les Chérusques de leur colline : aucun Germain en ordre au sommet à la fin'},
+  {k:'losses',max:0.15,p:200,n:'Moins de 15 % de pertes'},
+  {k:'killGeneral',p:150,n:'Mettre en fuite Arminius'},
+  {k:'general',p:100,n:'Garder Germanicus en vie'}],
+ brief:{
+  kicker:'Les guerres de Germanie', title:'Entre le fleuve et les collines',
+  lead:['Germanie, été 16 apr. J.-C. Tu as débarqué ton armée sur l\'Ems, avec une flotte de mille navires selon Tacite, puis marché jusqu\'à la Weser. Tu l\'as franchie. Ce matin, les peuples d\'Arminius t\'attendent dans une plaine qu\'ils appellent Idistaviso, entre le fleuve et des collines boisées.',
+   'Selon tes éclaireurs, la plupart des Germains sont rangés dans la plaine et à la lisière d\'une forêt de hauts arbres. Les Chérusques d\'Arminius tiennent les hauteurs, sur ta droite : ils comptent sans doute charger de là pendant la bataille.'],
+  before:[
+   ['9 apr. J.-C.','Arminius détruit les trois légions de Varus dans la forêt de Teutobourg. Rome évacue la rive droite du Rhin.'],
+   ['14','Auguste meurt. Les légions du Rhin se mutinent. Germanicus, petit-neveu d\'Auguste et fils adoptif de Tibère, les reprend en main et les mène au-delà du Rhin.'],
+   ['15','Il fait enterrer les restes de l\'armée de Varus et capture Thusnelda, la femme d\'Arminius. Au retour, l\'armée de son légat Caecina échappe de peu à un nouveau désastre, aux « longs ponts ».'],
+   ['16','Germanicus fait construire mille navires, descend le Rhin, longe la côte de la mer du Nord et remonte l\'Ems. L\'armée marche ensuite jusqu\'à la Weser.'],
+   ['Quelques jours avant','Arminius et son frère Flavus, resté au service de Rome, s\'invectivent d\'une rive à l\'autre de la Weser. La cavalerie romaine franchit le fleuve ; le chef batave Chariovalda y est tué.']],
+  stake:'Venger Varus et briser Arminius. Si tu gagnes, Rome peut encore croire à une Germanie romaine. Si tu perds, si loin du Rhin, ton armée risque le sort de celle de Varus.',
+  facts:[
+   {t:'Victoire',d:'L\'armée germaine est brisée quand il lui reste moins de 30 % de ses hommes en ordre pendant 15 secondes. Tu as 10 minutes.'},
+   {t:'La colline',d:'Les Chérusques chargeront d\'en haut. Une charge qui descend frappe plus fort, mais une troupe qui a quitté la hauteur peut être prise de flanc par ta cavalerie.'},
+   {t:'Le fleuve',d:'La Weser borde la plaine à l\'ouest. On la passe lentement, à gué ou à la nage. Les Germains rejetés vers elle n\'ont pas d\'issue.'}],
+  enemyTitle:'En face : la coalition d\'Arminius',
+  enemyCards:[
+   {k:'empire_a_germains',n:'Guerriers germains',c:'11 unités, effectif inconnu',d:'Les guerriers des peuples alliés à Arminius. La plupart dans la plaine, d\'autres à la lisière du bois, les Chérusques sur la colline.',s:'L\'élan de la charge, surtout en descente.',w:'Peu protégés : selon Tacite, ni cuirasse ni casque, des boucliers d\'osier ou de bois peint. En terrain découvert, ils souffrent des traits et des pilums.'},
+   {k:'empire_a_tirailleurs_germains',n:'Jeunes guerriers',c:'2 unités',d:'Tireurs de javelots devant le gros de l\'armée.',s:'Ils harcèlent tes premières lignes.',w:'Fragiles au contact.'},
+   {k:'cav_germanique',n:'Cavaliers chérusques',c:'1 unité',d:'Quelques cavaliers avec les Chérusques.',s:'Rapides.',w:'Peu nombreux face à ta cavalerie.'},
+   {k:'empire_a_gen_arminius',n:'Arminius',c:'Le chef chérusque, sur la colline',d:'Le vainqueur de Varus, un peu plus de 30 ans. Il commande avec son oncle Inguiomer.',s:'Il connaît les légions et il a choisi le terrain.',w:'Sa coalition tient à lui. S\'il fuit, elle se défait.'}],
+  intel:['Les Chérusques occupent la colline boisée, sur ta droite.','Le gros des Germains est dans la plaine, devant toi. D\'autres attendent à la lisière de la forêt, au nord.','Sous les hauts arbres, le sol est dégagé, disent les éclaireurs.','Arminius est avec les Chérusques.']
+ },
+ intro:{
+  map:{
+   from:{c:[7.4,52.2],span:9}, to:{c:[8.9,52.3],span:3},
+   labels:[{t:'MER DU NORD',lon:6.0,lat:54.0,k:'sea'},{t:'GERMANIE',lon:10.2,lat:52.9,k:'region'},{t:'CHÉRUSQUES',lon:9.8,lat:52.2,k:'region'},
+    {t:'Vetera',lon:6.45,lat:51.66,k:'city',side:'player'},{t:'Embouchure de l\'Ems',lon:7.25,lat:53.35,k:'city',side:'player'},
+    {t:'Teutobourg (9 apr. J.-C.)',lon:8.13,lat:52.41,k:'city'},{t:'Idistaviso ?',lon:9.05,lat:52.2,k:'target'}],
+   routes:[{side:'player',pts:[[6.45,51.85],[5.9,52.5],[6.3,53.4],[7.2,53.4]],dash:true},
+    {side:'player',pts:[[7.3,53.2],[7.5,52.8],[8.3,52.45],[8.95,52.25]],phase:1},
+    {side:'enemy',pts:[[10.0,52.4],[9.4,52.3],[9.1,52.22]],dash:true,phase:1}],
+   txt:['16 apr. J.-C. Sept ans après le désastre de Varus, Germanicus mène sa troisième campagne au-delà du Rhin. Cette fois, son armée vient par la mer.',
+    'Débarqué sur l\'Ems, il marche vers la Weser, au cœur du pays chérusque. Arminius l\'attend dans une plaine que Tacite appelle Idistaviso. Le lieu exact est inconnu.']
+  },
+  scenes:[
+   {d:7,txt:'La plaine d\'Idistaviso, entre la Weser et des collines boisées. Les guerriers d\'Arminius s\'y rangent, devant une forêt de hauts arbres.',
+    cam:{tx:800,tz:480,yaw:0.2,pitch:1.1,dist:1500},fog:0,
+    labels:[{t:'La Weser',x:210,y:560},{t:'Idistaviso',x:760,y:420}],
+    units:[{type:'empire_a_germains',side:'enemy',x:500,y:330,a:'S',from:[500,120],dur:6},{type:'empire_a_germains',side:'enemy',x:650,y:330,a:'S',from:[650,120],dur:6},
+     {type:'empire_a_germains',side:'enemy',x:800,y:330,a:'S',from:[800,120],dur:6},{type:'empire_a_germains',side:'enemy',x:950,y:330,a:'S',from:[950,120],dur:6},
+     {type:'empire_a_germains',side:'enemy',x:720,y:255,a:'S',from:[720,90],dur:6},{type:'empire_a_germains',side:'enemy',x:600,y:150,a:'S'},{type:'empire_a_germains',side:'enemy',x:900,y:150,a:'S'},
+     {type:'empire_a_tirailleurs_germains',side:'enemy',x:575,y:405,a:'S',from:[575,200],dur:6},{type:'empire_a_tirailleurs_germains',side:'enemy',x:875,y:405,a:'S',from:[875,200],dur:6}]},
+   {d:7,txt:'Les Chérusques d\'Arminius tiennent les hauteurs. Ils veulent fondre sur tes légions une fois la bataille engagée.',
+    cam:{tx:1260,tz:330,yaw:-0.5,pitch:0.7,dist:720},
+    labels:[{t:'Arminius et les Chérusques',x:1260,y:150,at:0.3}],
+    units:[{type:'empire_a_germains',side:'enemy',x:1160,y:270,a:'S',at:0.4},{type:'empire_a_germains',side:'enemy',x:1310,y:270,a:'S',at:0.9},{type:'empire_a_germains',side:'enemy',x:1230,y:345,a:'S',at:1.4},
+     {type:'empire_a_germains',side:'enemy',x:1390,y:345,a:'S',at:1.9},{type:'cav_germanique',side:'enemy',x:1440,y:240,a:'S',at:2.4},{type:'empire_a_gen_arminius',side:'enemy',x:1260,y:190,a:'S',at:2.9}]},
+   {d:8,txt:'Ton armée avance dans l\'ordre de marche, qui devient l\'ordre de bataille : auxiliaires gaulois et germains devant, puis les archers, puis les légions. Tu suis avec deux cohortes prétoriennes.',
+    cam:{tx:800,tz:760,yaw:0.15,pitch:0.85,dist:1000},
+    labels:[{t:'Germanicus',x:800,y:950,at:0.6}],
+    units:[{type:'auxiliaires',side:'player',x:560,y:660,a:'N',from:[560,1000],dur:6},{type:'auxiliaires',side:'player',x:720,y:660,a:'N',from:[720,1000],dur:6},
+     {type:'auxiliaires',side:'player',x:880,y:660,a:'N',from:[880,1000],dur:6},{type:'auxiliaires',side:'player',x:1040,y:660,a:'N',from:[1040,1000],dur:6},
+     {type:'archers_aux',side:'player',x:640,y:715,a:'N',from:[640,1060],dur:6},{type:'archers_aux',side:'player',x:960,y:715,a:'N',from:[960,1060],dur:6},
+     {type:'legionnaires',side:'player',x:560,y:775,a:'N',from:[560,1120],dur:6},{type:'legionnaires',side:'player',x:720,y:775,a:'N',from:[720,1120],dur:6},
+     {type:'legionnaires',side:'player',x:880,y:775,a:'N',from:[880,1120],dur:6},{type:'legionnaires',side:'player',x:1040,y:775,a:'N',from:[1040,1120],dur:6},
+     {type:'empire_a_pretoriens',side:'player',x:800,y:840,a:'N',from:[800,1160],dur:6},{type:'empire_a_gen_germanicus',side:'player',x:800,y:915,a:'N',from:[800,1180],dur:6}]},
+   {d:8,txt:'Ta cavalerie se tient sur la droite, face à la colline. Si les Chérusques descendent, elle peut les prendre de flanc, et une autre aile peut les tourner par l\'arrière. À toi de commander.',
+    cam:{tx:850,tz:560,yaw:0,pitch:0.6,dist:820},
+    arrows:[{side:'enemy',pts:[[1250,330],[1150,480],[1050,620]]},{side:'player',pts:[[1250,690],[1380,520],[1250,420]],dash:true},{side:'player',pts:[[1360,740],[1540,500],[1500,200],[1300,120]],dash:true}],
+    units:[{type:'cav_auxiliaire',side:'player',x:1250,y:690,a:'N',from:[1050,900],dur:5},{type:'cav_auxiliaire',side:'player',x:1360,y:740,a:'N',from:[1160,950],dur:5}]}]
+ },
+ after:{
+  ref:'Tacite ne donne pas les pertes romaines, qu\'il laisse entendre légères. Selon lui, les Germains sont massacrés sur dix milles, de la fin de la matinée jusqu\'à la nuit.',
+  ranks:{
+   decisive:'L\'armée d\'Arminius est brisée et tes légions ont peu souffert. Tu as fait aussi bien que Germanicus.',
+   win:'Les Germains fuient vers la forêt et le fleuve. Ta victoire a coûté plus cher que celle de Germanicus, mais Varus est vengé.',
+   pyrrhic:'Arminius est battu, mais ton armée est saignée, très loin du Rhin. La retraite sera longue.',
+   lose:'Ton armée a cédé. Pour la prochaine fois : laisse les Chérusques descendre de leur colline, et prends-les de flanc avec ta cavalerie.',
+   draw:'La nuit tombe sans décision. Les Germains se retirent dans leurs forêts.'},
+  win:{hist:true,t:'La suite, dans l\'histoire',i:'Germanicus a vaincu Arminius, comme dans l\'histoire. Voici ce qui s\'est passé ensuite.',
+   tl:[['16 apr. J.-C.','Arminius, blessé, se barbouille le visage de son sang pour ne pas être reconnu et s\'échappe à cheval. Beaucoup de Germains se noient en voulant traverser la Weser. Les soldats saluent Tibère comme imperator sur le champ de bataille et y élèvent un trophée.'],
+    ['Peu après','Furieux de ce trophée, les Germains attaquent à nouveau près du rempart des Angrivariens. Ils sont encore battus.'],
+    ['Automne 16','Au retour, une tempête disperse la flotte en mer du Nord. Une partie des navires et des hommes est perdue.'],
+    ['Fin 16 et 17','Tibère rappelle Germanicus, qui célèbre son triomphe à Rome en 17. Rome laisse les Germains à leurs querelles et ne cherche plus à conquérir le pays.'],
+    ['19 et 21','Germanicus meurt en Orient, à 33 ans ; on accuse le gouverneur de Syrie de l\'avoir empoisonné. Deux ans plus tard, Arminius est tué par des proches qui l\'accusent de vouloir devenir roi.']],
+   n:'Tout le récit vient de Tacite (Annales, livre II), écrit un siècle plus tard. Le lieu de la bataille, quelque part sur la Weser, n\'a pas été retrouvé.'},
+  lose:{hist:false,t:'Et si Arminius avait vaincu Germanicus ?',i:'Une histoire possible, imaginée à partir de la situation de 16 apr. J.-C.',
+   tl:[['16 apr. J.-C.','Battue loin du Rhin, l\'armée romaine retraite vers ses navires de l\'Ems, harcelée par les Germains. Une partie seulement rejoint la flotte.'],
+    ['17','Tibère, qui doutait déjà de ces campagnes coûteuses, rappelle Germanicus sans triomphe. La frontière du Rhin est renforcée.'],
+    ['Les années suivantes','Deux fois vainqueur de Rome, Arminius pourrait unir durablement les peuples germains. Mais ses rivaux, comme Marobod, roi des Marcomans, le craignent autant que Rome.'],
+    ['La suite','Comme dans l\'histoire, le Rhin reste sans doute la frontière. Une seconde défaite aurait surtout exposé la Gaule aux raids germains.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'},
+  draw:{hist:false,t:'Et si la bataille était restée indécise ?',i:'Une histoire possible, imaginée à partir de la situation de 16 apr. J.-C.',
+   tl:[['16 apr. J.-C.','La nuit sépare les armées. Les Germains se retirent dans les forêts, Germanicus tient le champ de bataille.'],
+    ['Été 16','Il doit chercher une autre bataille avant l\'automne, loin de ses bases.'],
+    ['La suite','Comme dans l\'histoire, Tibère juge ces campagnes trop coûteuses et rappelle Germanicus.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'}
+ },
+ tips:['Garde ta cavalerie sur la droite, face à la colline. Quand les Chérusques descendent, frappe leur flanc, puis envoie une aile sur leurs arrières.',
+  'Ne monte pas à l\'assaut de la colline avec l\'infanterie : laisse les Chérusques en descendre vers tes cohortes.',
+  'Tes archers usent les Germains peu protégés. Abrite-les derrière les auxiliaires.']
+};

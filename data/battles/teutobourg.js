@@ -1,0 +1,181 @@
+// La forêt de Teutobourg, septembre 9 apr. J.-C. : Varus contre Arminius (campagne romaine, phase Empire, 2).
+// Sources : Velleius Paterculus II, 117 à 120 ; Cassius Dion LVI, 18 à 22 ; Tacite, Annales I, 60 à 62 ; Florus ; fouilles de Kalkriese.
+// Carte : le jeu représente le dernier passage, le couloir de Kalkriese, entre la colline boisée et le grand marais.
+// Le joueur est au centre de la carte (deploy y 450 à 650), en colonne. La colline, la forêt et le talus germanique
+// sont au nord de la carte, le marais au sud. Dans la réalité, à Kalkriese, la colline est au sud du chemin et le marais
+// au nord : les textes disent donc « d'un côté la colline, de l'autre le marais », sans points cardinaux.
+// La sortie du couloir (objectif hold) est à l'ouest, sens de la marche vers le Rhin.
+// Ailes : le talus (Germains cachés dans le bois), des tirailleurs qui harcèlent tout de suite, une bande qui frappe
+// l'arrière de la colonne (est) et une autre qui vient fermer la sortie (ouest).
+(window.GAMEDATA=window.GAMEDATA||{troops:{},civs:[],battles:{},geo:null});
+GAMEDATA.battles.teutobourg={
+ id:'teutobourg', civ:'rome', phase:'empire', order:2,
+ name:'Teutobourg', subtitle:'Les guerres de Germanie', date:'Septembre 9 apr. J.-C.', year:9,
+ place:'Germanie, près de Kalkriese (Basse-Saxe)', histOutcome:'lose',
+ sides:{player:{n:'Rome',adj:'romain',pl:'Romains',adjfp:'romaines',col:'#b8302a'},
+        enemy:{n:'Germains',adj:'germain',pl:'Germains',adjfp:'germaines',col:'#5f7a34'}},
+ currency:'deniers', budget:8900, maxUnits:20, duration:600,
+ general:'empire_a_gen_varus', enemyGeneral:'empire_a_gen_arminius',
+ recruit:['legionnaires','auxiliaires','cav_auxiliaire','archers_aux'],
+ hist:[['legionnaires','regulier',6],['auxiliaires','regulier',3],['cav_auxiliaire','regulier',2],['archers_aux','regulier',1]],
+ recruitNote:'Trois légions, la XVIIe, la XVIIIe et la XIXe, avec six cohortes et trois ailes de cavalerie auxiliaires, selon Velleius Paterculus. Peut-être 15 000 soldats, suivis de leurs bagages et de nombreux civils. Ces légions tiennent la Germanie depuis des années, mais n\'ont pas livré de vraie bataille depuis longtemps.',
+ deploy:{x0:380,y0:450,x1:1420,y1:650},
+ sectors:['Vers la sortie du couloir, à l\'ouest, là où il se resserre.','Au milieu de la colonne, face au talus.','À l\'arrière de la colonne, à l\'est.'],
+ formations:{historique:{n:'La colonne de marche',d:'L\'armée en colonne le long du chemin, cavalerie en tête et en queue, Varus au milieu. C\'est ainsi qu\'elle a été surprise : à toi de la tourner face au danger.',
+  s:{cav_auxiliaire:[[460,555,Math.PI],[1390,560,Math.PI]],
+     auxiliaires:[[560,550,Math.PI],[1290,560,Math.PI],[930,505,Math.PI]],
+     legionnaires:[[660,550,Math.PI],[760,555,Math.PI],[860,560,Math.PI],[1000,565,Math.PI],[1100,560,Math.PI],[1200,560,Math.PI]],
+     archers_aux:[[1000,615,Math.PI]],
+     empire_a_gen_varus:[[930,610]]}}},
+ weather:{fog:{start:0.5,clearFrom:200,clearTo:300,
+  txt:'Pluie battante et vent, selon Cassius Dion. Sous les arbres, on ne voit pas loin. Elle devrait faiblir vers 3:20 de bataille.',
+  txtClear:'La pluie se calme. On y voit un peu mieux.'}},
+ events:[{t:2,m:'Il pleut à verse. La colonne s\'étire entre la colline boisée et le marais.'},{t:200,m:'La pluie faiblit.'}],
+ map:{
+  palette:'nord',
+  hills:[[820,120,720,170,58],[260,300,200,150,30],[1450,280,200,160,30]],
+  rough:[[280,398,32],[350,403,32],[420,397,32],[490,402,32],[560,396,32],[630,402,32],[700,396,32],[770,402,32],[840,396,32],[910,402,32],[980,396,32],[1050,402,32],[1120,396,32],[1190,402,32],[1260,397,32],[1330,403,32],[1400,398,32]],
+  forest:[[180,200,150],[430,170,160],[680,180,160],[930,170,160],[1180,185,160],[1430,200,150],[300,320,95],[560,320,85],[820,315,85],[1080,320,85],[1340,325,95],[200,390,80]],
+  marsh:[[180,870,140],[430,900,150],[680,875,140],[930,905,150],[1180,875,140],[1430,895,140],[320,770,75],[820,790,60],[1100,780,70],[210,720,95],[1520,760,70]]
+ },
+ enemy:[
+  // Derrière le talus, dans la forêt
+  {type:'empire_a_germains',exp:'veteran',x:450,y:320,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:650,y:325,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:850,y:320,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:1050,y:325,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'veteran',x:1250,y:330,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:550,y:250,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:1150,y:250,a:'S',wing:'talus',form:'ligne'},
+  {type:'empire_a_gen_arminius',exp:'elite',x:850,y:230,a:'S',wing:'talus',form:'ligne'},
+  // Tirailleurs sur le talus
+  {type:'empire_a_tirailleurs_germains',exp:'regulier',x:560,y:370,a:'S',wing:'tirailleurs',form:'ligne'},
+  {type:'empire_a_tirailleurs_germains',exp:'regulier',x:1150,y:372,a:'S',wing:'tirailleurs',form:'ligne'},
+  // Bande qui frappe l'arrière de la colonne
+  {type:'empire_a_germains',exp:'regulier',x:1500,y:500,a:'W',wing:'arriere',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:1520,y:600,a:'W',wing:'arriere',form:'ligne'},
+  {type:'empire_a_germains',exp:'recrue',x:1440,y:440,a:'W',wing:'arriere',form:'ligne'},
+  {type:'cav_germanique',exp:'regulier',x:1550,y:420,a:'W',wing:'arriere',form:'ligne'},
+  // Bande qui ferme la sortie du couloir
+  {type:'empire_a_germains',exp:'regulier',x:170,y:500,a:'E',wing:'sortie',form:'ligne'},
+  {type:'empire_a_germains',exp:'regulier',x:170,y:610,a:'E',wing:'sortie',form:'ligne'},
+  {type:'empire_a_germains',exp:'recrue',x:280,y:555,a:'E',wing:'sortie',form:'ligne'}],
+ wings:{
+  talus:{visible:false, behavior:'defend', advanceAt:35, n:'les Germains du talus',
+   advanceMsg:'Un cri sort de la forêt. Les Germains franchissent le talus et chargent le flanc de ta colonne.',
+   intel:{t:'Derrière le talus, dans la forêt.',d:'Le gros des guerriers d\'Arminius : Chérusques, Bructères, Marses. Ils attendent sous les arbres.'}},
+  tirailleurs:{visible:false, behavior:'attack', advanceAt:0, n:'les tirailleurs germains',
+   advanceMsg:'Des javelots tombent sur la colonne depuis la lisière.',
+   intel:{t:'Sur le talus.',d:'De jeunes guerriers aux javelots, à couvert derrière le talus.'}},
+  arriere:{visible:false, arriveAt:20, formAt:50, from:[1700,520], behavior:'attack', n:'la bande de l\'est',
+   arriveMsg:'Des Germains sortent des bois à l\'arrière de ta colonne et tombent sur les traînards.',
+   intel:{t:'À l\'arrière de ta colonne, à l\'est.',seen:'Une bande de guerriers et quelques cavaliers attaquent la queue de la colonne.',arr:'Des cris viennent de l\'arrière de la colonne.',wait:'Des bandes suivent la colonne depuis plusieurs jours. Elles peuvent frapper l\'arrière à tout moment.'}},
+  sortie:{visible:false, arriveAt:35, formAt:75, from:[-80,555], behavior:'defend', advanceAt:150, n:'la bande de l\'ouest',
+   arriveMsg:'À l\'ouest, d\'autres Germains débouchent sur le chemin, devant la tête de ta colonne.',formMsg:'Les Germains de l\'ouest ont fermé la sortie du couloir.',
+   intel:{t:'À la sortie du couloir, à l\'ouest.',seen:'Une bande de guerriers barre le chemin, là où le couloir se resserre.',arr:'Des colonnes germaines approchent de la sortie du couloir.',wait:'Un éclaireur croit avoir vu des guerriers dans les bois, devant la tête de la colonne.'}}},
+ generalWing:'talus',
+ objectives:[
+  {k:'escape',x:70,y:555,r:110,frac:0.3,p:350,n:'Faire sortir du couloir au moins 30 % de l\'armée, par l\'ouest',mission:true},
+  {k:'general',p:250,n:'Garder Varus en vie',mission:true},
+  {k:'win',p:400,n:'Briser les Germains d\'Arminius avant 10:00'},
+  {k:'killGeneral',p:100,n:'Mettre en fuite Arminius'},
+  {k:'losses',max:0.5,p:100,n:'Moins de 50 % de pertes'}],
+ brief:{
+  kicker:'Les guerres de Germanie', title:'Le couloir de Kalkriese',
+  lead:['Germanie, septembre 9 apr. J.-C. Tu ramènes trois légions vers leurs quartiers d\'hiver du Rhin. On t\'a signalé un soulèvement sur ta route : tu as fait le détour. Depuis plusieurs jours, ta colonne avance sous la pluie, dans les bois, harcelée par des bandes germaines. Les chariots s\'embourbent, les civils qui suivent l\'armée ralentissent tout.',
+   'Ce matin, le chemin passe entre une colline boisée et un grand marais. Tes éclaireurs ont repéré un talus de terre et de gazon le long de la lisière, sur des centaines de mètres. Arminius, le chef chérusque qui marchait avec toi, a quitté ta colonne il y a plusieurs jours pour rassembler, disait-il, des alliés. Ségeste, un autre chef chérusque, t\'avait mis en garde contre lui.'],
+  before:[
+   ['12 à 9 av. J.-C.','Drusus, beau-fils d\'Auguste, mène quatre campagnes au-delà du Rhin, jusqu\'à l\'Elbe. Il meurt d\'une chute de cheval au retour.'],
+   ['4 à 6 apr. J.-C.','Tibère soumet les peuples jusqu\'à la Weser et l\'Elbe. Une grande offensive contre Marobod, roi des Marcomans, est annulée : l\'Illyrie s\'est révoltée.'],
+   ['7','Publius Quinctilius Varus, ancien gouverneur de Syrie, prend le commandement en Germanie. Il y lève l\'impôt et rend la justice comme dans une province déjà soumise.'],
+   ['9','Arminius, fils d\'un chef chérusque, citoyen romain et officier des troupes auxiliaires, a ta confiance. En secret, il unit plusieurs peuples contre Rome.'],
+   ['Septembre 9','Tu quittes ton camp d\'été, près de la Weser, pour rentrer vers le Rhin. Tu fais un détour pour réprimer un soulèvement annoncé. La colonne entre dans un pays de forêts et de marais.']],
+  stake:'Trois légions, presque toute l\'armée romaine entre le Rhin et l\'Elbe. Chaque cohorte qui regagne le Rhin compte : il ne reste que deux légions pour garder le fleuve.',
+  facts:[
+   {t:'Ta mission',d:'Faire sortir du couloir, par l\'ouest, au moins 30 % de ton armée en ordre, et garder Varus en vie. Dans l\'histoire, presque personne n\'en est revenu et Varus s\'est donné la mort. Briser les Germains reste possible, en bonus.'},
+   {t:'Le couloir',d:'Entre le talus et le marais, la place manque pour se déployer. Le bois cache l\'ennemi et désorganise tes cohortes. Le marais, derrière toi, ralentit tout le monde. Il se resserre encore vers l\'ouest, à la sortie.'},
+   {t:'La pluie',d:'Selon Cassius Dion, une pluie violente et le vent gênent les Romains. On voit mal sous les arbres. Elle doit se calmer vers 3:20 de bataille.'}],
+  enemyTitle:'En face : les peuples d\'Arminius',
+  enemyCards:[
+   {k:'empire_a_germains',n:'Guerriers germains',c:'13 unités, effectif inconnu',d:'Chérusques, Bructères, Marses et sans doute d\'autres peuples. Derrière le talus, dans la forêt, et aux deux bouts de ta colonne.',s:'Ils connaissent le terrain, frappent de flanc et disparaissent dans les bois.',w:'En terrain découvert, face à des cohortes en ordre, ils ne tiennent pas longtemps.'},
+   {k:'empire_a_tirailleurs_germains',n:'Jeunes guerriers',c:'2 unités',d:'Des tireurs de javelots, à couvert derrière le talus.',s:'Ils usent ta colonne sans s\'exposer.',w:'Fragiles au contact.'},
+   {k:'cav_germanique',n:'Cavaliers germains',c:'1 unité',d:'Quelques cavaliers, avec la bande qui suit ta colonne.',s:'Rapides, ils visent tes traînards.',w:'Peu nombreux.'},
+   {k:'empire_a_gen_arminius',n:'Arminius',c:'Le chef chérusque, environ 25 ans',d:'Il a servi Rome à la tête de troupes auxiliaires. Il sait comment combattent tes légions.',s:'Il a choisi le terrain et le moment.',w:'Sa coalition est fragile : une défaite nette peut la disperser.'}],
+  intel:['Le chemin passe entre une colline boisée et un marais. Il se resserre vers l\'ouest, à la sortie.','Un long talus de terre suit la lisière du bois. On ne sait pas qui se trouve derrière.','Des bandes germaines ont été vues sur tes arrières, et peut-être devant toi.','La pluie et les arbres empêchent de voir loin.']
+ },
+ intro:{
+  map:{
+   from:{c:[7.8,51.4],span:11}, to:{c:[8.3,52.3],span:3.2},
+   labels:[{t:'MER DU NORD',lon:5.6,lat:54.0,k:'sea'},{t:'GERMANIE',lon:9.8,lat:52.8,k:'region'},
+    {t:'Vetera',lon:6.45,lat:51.66,k:'city',side:'player'},{t:'Mogontiacum',lon:8.27,lat:50.0,k:'city',side:'player'},{t:'Aliso ?',lon:7.18,lat:51.74,k:'city',side:'player'},
+    {t:'Camp d\'été de Varus ?',lon:8.9,lat:52.28,k:'city',side:'player'},{t:'CHÉRUSQUES',lon:9.6,lat:52.2,k:'region'},{t:'Kalkriese',lon:8.13,lat:52.41,k:'target'}],
+   routes:[{side:'player',pts:[[8.9,52.28],[8.6,52.4],[8.35,52.42],[8.13,52.41]],dash:true},
+    {side:'enemy',pts:[[9.6,52.75],[8.8,52.6],[8.25,52.46]],dash:true,phase:1},
+    {side:'enemy',pts:[[8.7,51.95],[8.4,52.2],[8.2,52.36]],dash:true,phase:1}],
+   txt:['9 apr. J.-C. Rome tient la Germanie jusqu\'à la Weser et en fait peu à peu une province. Le gouverneur Varus a passé l\'été avec trois légions près du fleuve.',
+    'À l\'automne, il rentre vers le Rhin par un détour. La plupart des historiens placent la bataille près de Kalkriese, où l\'on fouille depuis la découverte de monnaies romaines en 1987.']
+  },
+  scenes:[
+   {d:7,txt:'Plusieurs jours de marche sous la pluie. Ta colonne s\'étire sur des kilomètres : légions, cavaliers, chariots, et les civils qui suivent l\'armée.',
+    cam:{tx:900,tz:560,yaw:0.35,pitch:1.1,dist:1500},fog:0.3,
+    labels:[{t:'La colonne de Varus',x:900,y:640}],
+    units:[{type:'cav_auxiliaire',side:'player',x:460,y:555,a:'W',form:'colonne',from:[960,555],dur:7},{type:'auxiliaires',side:'player',x:560,y:550,a:'W',form:'colonne',from:[1060,550],dur:7},
+     {type:'legionnaires',side:'player',x:660,y:550,a:'W',form:'colonne',from:[1160,550],dur:7},{type:'legionnaires',side:'player',x:760,y:555,a:'W',form:'colonne',from:[1260,555],dur:7},
+     {type:'legionnaires',side:'player',x:860,y:560,a:'W',form:'colonne',from:[1360,560],dur:7},{type:'empire_a_gen_varus',side:'player',x:930,y:610,a:'W',from:[1430,610],dur:7},
+     {type:'legionnaires',side:'player',x:1000,y:565,a:'W',form:'colonne',from:[1500,565],dur:7},{type:'legionnaires',side:'player',x:1100,y:560,a:'W',form:'colonne',from:[1600,560],dur:7},
+     {type:'legionnaires',side:'player',x:1200,y:560,a:'W',form:'colonne',from:[1700,560],dur:7},{type:'auxiliaires',side:'player',x:1290,y:560,a:'W',form:'colonne',from:[1790,560],dur:7},
+     {type:'cav_auxiliaire',side:'player',x:1390,y:560,a:'W',form:'colonne',from:[1890,560],dur:7}]},
+   {d:7,txt:'Le chemin passe entre la colline boisée du Kalkrieser Berg et un grand marais. Vers l\'ouest, le passage se resserre.',
+    cam:{tx:520,tz:560,yaw:-0.6,pitch:0.85,dist:1050},fog:0.3,
+    labels:[{t:'Kalkrieser Berg',x:800,y:140},{t:'Le marais',x:700,y:860},{t:'Sortie du couloir',x:140,y:555}]},
+   {d:8,txt:'Le long de la lisière court un talus de terre et de gazon. Derrière, sous les arbres, Arminius attend avec les guerriers de plusieurs peuples.',
+    cam:{tx:850,tz:350,yaw:0.4,pitch:0.6,dist:650},fog:0.3,
+    labels:[{t:'Le talus',x:700,y:430,at:0.2},{t:'Arminius',x:850,y:200,at:0.6}],
+    units:[{type:'empire_a_germains',side:'enemy',x:450,y:320,a:'S',at:0.5},{type:'empire_a_germains',side:'enemy',x:650,y:325,a:'S',at:1.1},{type:'empire_a_germains',side:'enemy',x:850,y:320,a:'S',at:1.7},
+     {type:'empire_a_germains',side:'enemy',x:1050,y:325,a:'S',at:2.3},{type:'empire_a_germains',side:'enemy',x:1250,y:330,a:'S',at:2.9},
+     {type:'empire_a_tirailleurs_germains',side:'enemy',x:560,y:370,a:'S',at:3.4},{type:'empire_a_tirailleurs_germains',side:'enemy',x:1150,y:372,a:'S',at:3.8},
+     {type:'empire_a_gen_arminius',side:'enemy',x:850,y:230,a:'S',at:4.2}]},
+   {d:8,txt:'D\'autres bandes rôdent à l\'arrière de la colonne, et peut-être devant elle. La pluie redouble. À toi de commander.',
+    cam:{tx:850,tz:620,yaw:0,pitch:0.6,dist:820},fog:0.3,
+    arrows:[{side:'enemy',pts:[[1700,520],[1480,530]],dash:true},{side:'enemy',pts:[[-60,555],[200,555]],dash:true},
+     {side:'enemy',pts:[[650,380],[650,500]]},{side:'enemy',pts:[[1050,380],[1050,500]]}]}]
+ },
+ after:{
+  ref:'Trois légions, trois ailes de cavalerie et six cohortes ont été détruites. On parle souvent de 15 000 à 20 000 morts, chiffre incertain.',
+  ranks:{
+   decisive:'Arminius est battu et tes légions ont peu souffert. La route du Rhin est ouverte.',
+   win:'Tu as forcé le passage. La colonne a souffert, mais les trois légions rentreront au Rhin.',
+   pyrrhic:'Les Germains se dispersent, mais tes légions sont saignées. Il faudra des années pour les reconstituer.',
+   lose:'Ta colonne s\'est disloquée dans le couloir. Pour la prochaine fois : fais face au talus dès le début, et dégage la sortie à l\'ouest avant qu\'elle ne se ferme.',
+   draw:'À la nuit, ta colonne tient encore, mais elle est encerclée. Il faudra percer demain, sans vivres.'},
+  mission:{hist:true,t:'La suite, dans l\'histoire',txt:'Une part de tes légions a forcé la sortie du couloir et Varus est vivant. Dans l\'histoire, seuls quelques groupes de fuyards ont regagné le Rhin, et Varus, blessé, s\'est donné la mort.',i:'Tu as fait mieux que l\'histoire. Voici pourtant ce qui s\'est passé ensuite.',
+   tl:[['9 apr. J.-C.','Blessé, Varus se donne la mort, comme plusieurs de ses officiers. Les prisonniers sont sacrifiés ou réduits en esclavage. Arminius envoie la tête de Varus à Marobod, qui la fait remettre à Auguste.'],
+    ['9','Les postes romains à l\'est du Rhin tombent ou sont évacués. Le légat Asprenas tient le fleuve avec deux légions. Selon Suétone, Auguste se frappe la tête contre les portes en criant : « Varus, rends-moi mes légions ! »'],
+    ['14 et 15','Germanicus mène des campagnes de représailles au-delà du Rhin. En 15, il fait enterrer les restes de l\'armée de Varus et reprend une des trois aigles.'],
+    ['16','Après la bataille d\'Idistaviso, Tibère rappelle Germanicus. Rome renonce à faire de la Germanie une province.'],
+    ['La suite','Les numéros XVII, XVIII et XIX ne seront plus jamais donnés à une légion. Le Rhin reste la frontière de l\'Empire pendant près de quatre siècles.']],
+   n:'Le site de Kalkriese a livré des milliers d\'objets romains : armes, monnaies, un masque de cavalier. La plupart des historiens y voient le lieu de la bataille, mais pas tous.'},
+  lose:{hist:true,t:'La suite, dans l\'histoire',i:'L\'armée de Varus a été détruite, comme dans l\'histoire. Voici ce qui s\'est passé ensuite.',
+   tl:[['9 apr. J.-C.','Blessé, Varus se donne la mort, comme plusieurs de ses officiers. Les prisonniers sont sacrifiés ou réduits en esclavage. Arminius envoie la tête de Varus à Marobod, qui la fait remettre à Auguste.'],
+    ['9','Les postes romains à l\'est du Rhin tombent ou sont évacués. Le légat Asprenas tient le fleuve avec deux légions. Selon Suétone, Auguste se frappe la tête contre les portes en criant : « Varus, rends-moi mes légions ! »'],
+    ['14 et 15','Germanicus mène des campagnes de représailles au-delà du Rhin. En 15, il fait enterrer les restes de l\'armée de Varus et reprend une des trois aigles.'],
+    ['16','Après la bataille d\'Idistaviso, Tibère rappelle Germanicus. Rome renonce à faire de la Germanie une province.'],
+    ['La suite','Les numéros XVII, XVIII et XIX ne seront plus jamais donnés à une légion. Le Rhin reste la frontière de l\'Empire pendant près de quatre siècles.']],
+   n:'Le site de Kalkriese a livré des milliers d\'objets romains : armes, monnaies, un masque de cavalier. La plupart des historiens y voient le lieu de la bataille, mais pas tous.'},
+  win:{hist:false,t:'Et si Varus avait percé ?',i:'Une histoire possible, imaginée à partir de la situation de 9 apr. J.-C.',
+   tl:[['9 apr. J.-C.','La colonne force le passage et rejoint les camps de la Lippe. Elle a souffert, mais les trois légions existent toujours.'],
+    ['10','Arminius a perdu la face. Ségeste, son rival chez les Chérusques, et les chefs restés fidèles à Rome peuvent le livrer ou le combattre.'],
+    ['Les années suivantes','Rome continue d\'organiser la province entre le Rhin et la Weser, villes comprises : on en a retrouvé une en construction à Waldgirmes, en Hesse.'],
+    ['La suite','Une Germanie romaine jusqu\'à l\'Elbe aurait déplacé la frontière de l\'Empire. Mais la révolte de l\'Illyrie, quelques années plus tôt, montre combien ces conquêtes restaient fragiles.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'},
+  draw:{hist:false,t:'Et si la colonne s\'était retranchée ?',i:'Une histoire possible, imaginée à partir de la situation de 9 apr. J.-C.',
+   tl:[['9 apr. J.-C.','À la nuit, les restes de l\'armée se retranchent dans un camp de fortune. Les Germains l\'entourent.'],
+    ['Les jours suivants','Une partie des soldats parvient peut-être à s\'échapper vers les camps de la Lippe, comme la garnison d\'Aliso l\'a fait dans l\'histoire.'],
+    ['La suite','Rome perd une grande partie de son armée de Germanie. Les campagnes de représailles de Germanicus ont sans doute lieu quand même.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'}
+ },
+ tips:['Ta mission est de sortir : forme une tête de colonne solide, perce la bande qui ferme le couloir à l\'ouest et fais filer tes unités vers la sortie, Varus avec elles.',
+  'Ne reste pas en colonne : tourne tes cohortes face au talus dès le début, et garde une réserve au centre.',
+  'Envoie tôt de l\'infanterie vers la sortie du couloir, à l\'ouest, avant que les Germains ne la ferment.',
+  'Ne poursuis pas dans la forêt : tes cohortes y perdent leur ordre. Laisse les Germains venir à toi sur le chemin, et protège l\'arrière avec ta cavalerie.']
+};

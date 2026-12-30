@@ -1,0 +1,178 @@
+// Mons Graupius, 83 apr. J.-C., côté romain : Agricola contre Calgacus (campagne romaine, phase Empire, 5).
+// Source unique : Tacite, Agricola 29 à 38.
+// Géométrie : celle de data/battles/mons_graupius.js (côté calédonien), retournée d'un demi-tour avec tools/mirror_battle.py
+// (x' = 1600 - x, y' = 1000 - y, angles + pi). La colline et ses deux éperons sont maintenant au nord, le camp romain au sud.
+// Ailes calédoniennes : les chars courent devant ; les premières lignes de la plaine attendent puis chargent ;
+// les gradins de la pente suivent ; ceux du sommet et des éperons descendent tard pour tourner les ailes romaines
+// (Tacite, Agricola 37), ce que les escadrons de réserve du joueur doivent arrêter.
+(window.GAMEDATA=window.GAMEDATA||{troops:{},civs:[],battles:{},geo:null});
+GAMEDATA.battles.mons_graupius_rome={
+ id:'mons_graupius_rome', civ:'rome', phase:'empire', order:5,
+ name:'Mons Graupius', subtitle:'La conquête de la Calédonie', date:'83 apr. J.-C.', year:83,
+ place:'Calédonie (lieu inconnu)', histOutcome:'win',
+ sides:{player:{n:'Rome',adj:'romain',pl:'Romains',adjfp:'romaines',col:'#b8302a'},
+        enemy:{n:'Calédoniens',adj:'calédonien',pl:'Calédoniens',adjfp:'calédoniennes',col:'#4a5a8a'}},
+ currency:'deniers', budget:11700, maxUnits:20, duration:600,
+ general:'gen_agricola', enemyGeneral:'gen_calgacus',
+ recruit:['auxiliaires','archers_aux','cav_auxiliaire','legionnaires'],
+ hist:[['auxiliaires','veteran',4],['archers_aux','regulier',2],['cav_auxiliaire','regulier',2],['cav_auxiliaire','veteran',2],['legionnaires','veteran',3]],
+ recruitNote:'Selon Tacite : 8 000 fantassins auxiliaires, dont des Bataves et des Tongres, 3 000 cavaliers sur les ailes, quatre escadrons en réserve, et les légions devant le rempart du camp.',
+ deploy:{x0:60,y0:480,x1:1540,y1:960},
+ sectors:['Sous l\'éperon ouest, sur ton aile gauche.','Au centre, au pied de la colline.','Sous l\'éperon est, sur ton aile droite.'],
+ suggest:'historique',
+ formations:{historique:{n:'L\'ordre d\'Agricola',d:'Les cohortes auxiliaires en une seule ligne, précédées de tireurs, la cavalerie sur les ailes, quatre escadrons en réserve sur les côtés, les légions devant le camp. C\'est la disposition décrite par Tacite.',
+  s:{auxiliaires:[[560,590],[710,590],[890,590],[1040,590]],
+     archers_aux:[[640,530],[960,530]],
+     cav_auxiliaire:[[360,580],[1240,580],[250,770],[1350,770]],
+     legionnaires:[[650,860],[800,860],[950,860]],
+     gen_agricola:[[800,660]]}}},
+ weather:{fog:null},
+ map:{
+  palette:'nord',
+  hills:[[800,100,450,170,65],[1370,240,170,230,48],[230,240,170,230,48],[800,930,320,70,10]],
+  rough:[[1000,370,45],[600,370,45],[800,405,35],[1190,440,40],[410,440,40]],
+  forest:[[1520,580,90],[80,580,90],[1490,40,80],[110,40,80]],
+  marsh:[]
+ },
+ enemy:[
+  // Les chars, entre les deux armées
+  {type:'chars_caledoniens',exp:'regulier',x:500,y:400,a:'S',wing:'chars',form:'ligne'},
+  {type:'chars_caledoniens',exp:'regulier',x:800,y:400,a:'S',wing:'chars',form:'ligne'},
+  {type:'chars_caledoniens',exp:'regulier',x:1100,y:400,a:'S',wing:'chars',form:'ligne'},
+  // Premières lignes, au pied de la colline
+  {type:'celtes_frondeurs',exp:'regulier',x:700,y:360,a:'S',wing:'plaine',form:'ligne'},
+  {type:'celtes_frondeurs',exp:'regulier',x:900,y:360,a:'S',wing:'plaine',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:520,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:660,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'regulier',x:800,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:940,y:330,a:'S',wing:'plaine',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:1080,y:330,a:'S',wing:'plaine',form:'ligne'},
+  // Gradins de la pente
+  {type:'guerriers_caledoniens',exp:'veteran',x:730,y:240,a:'S',wing:'pente',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:870,y:240,a:'S',wing:'pente',form:'ligne'},
+  // Sommet et éperons
+  {type:'guerriers_caledoniens',exp:'veteran',x:800,y:150,a:'S',wing:'sommet',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:240,y:260,a:'S',wing:'sommet',form:'ligne'},
+  {type:'guerriers_caledoniens',exp:'veteran',x:1360,y:260,a:'S',wing:'sommet',form:'ligne'},
+  // Cavaliers
+  {type:'celtes_cav_bretonne',exp:'veteran',x:300,y:320,a:'S',wing:'cavalerie',form:'ligne'},
+  {type:'celtes_cav_bretonne',exp:'veteran',x:1300,y:320,a:'S',wing:'cavalerie',form:'ligne'},
+  {type:'gen_calgacus',exp:'elite',x:800,y:70,a:'S',wing:'sommet',form:'ligne'}],
+ wings:{
+  chars:{visible:true, behavior:'attack', advanceAt:10, n:'les chars calédoniens',
+   advanceMsg:'Les chars calédoniens s\'élancent dans la plaine, entre les deux armées.',
+   intel:{t:'Entre les deux armées.',d:'Des chars légers qui vont et viennent devant les lignes calédoniennes.'}},
+  plaine:{visible:true, behavior:'defend', advanceAt:110, n:'les premières lignes calédoniennes',
+   advanceMsg:'Les premières lignes calédoniennes chargent.',
+   intel:{t:'Au pied de la colline.',d:'Les premières lignes calédoniennes, dans la plaine, précédées de frondeurs.'}},
+  pente:{visible:true, behavior:'hold', advanceAt:140, n:'les gradins de la pente',
+   advanceMsg:'Les guerriers des gradins descendent à leur tour.',
+   intel:{t:'Sur la pente.',d:'D\'autres guerriers rangés en gradins, au-dessus des premières lignes.'}},
+  sommet:{visible:true, behavior:'hold', advanceAt:130, n:'les Calédoniens du sommet',
+   advanceMsg:'Ceux du sommet et des éperons descendent pour tourner tes ailes et prendre ton armée à revers.',
+   intel:{t:'Au sommet et sur les éperons.',d:'Des guerriers qui n\'ont pas encore combattu. Les éperons dominent tes deux flancs.'}},
+  cavalerie:{visible:true, behavior:'attack', advanceAt:60, n:'la cavalerie calédonienne',
+   advanceMsg:'Les cavaliers calédoniens descendent vers tes ailes.',
+   intel:{t:'Sur les ailes.',d:'Quelques cavaliers, de part et d\'autre des premières lignes.'}}},
+ generalWing:'sommet',
+ objectives:[
+  {k:'win',p:500,n:'Briser l\'armée de Calgacus avant 10:00'},
+  {k:'losses',max:0.15,p:250,n:'Moins de 15 % de pertes'},
+  {k:'breakType',flag:'chariot',count:3,p:150,n:'Mettre en fuite les 3 unités de chars'},
+  {k:'hold',x:800,y:860,r:160,p:150,n:'Protéger le camp : aucun Calédonien en ordre devant le rempart à la fin'},
+  {k:'killGeneral',p:100,n:'Mettre en fuite Calgacus'},
+  {k:'general',p:100,n:'Garder Agricola en vie'}],
+ brief:{
+  kicker:'La conquête de la Calédonie', title:'Les cohortes et la colline',
+  lead:['Calédonie, fin de l\'été 83 apr. J.-C. Après six étés de campagne, tu as conduit ton armée plus au nord qu\'aucun Romain avant toi. Les peuples de Calédonie se sont enfin unis sous un chef, Calgacus, et t\'attendent sur les pentes d\'une colline, le Mons Graupius. C\'est la bataille que tu cherchais.',
+   'Selon tes éclaireurs, plus de 30 000 guerriers sont rangés sur la colline : les premières lignes dans la plaine, les autres en gradins jusqu\'au sommet. Leurs chars vont et viennent devant eux. Tu as environ 8 000 fantassins auxiliaires, 3 000 cavaliers, quatre escadrons de réserve, et tes légions devant le camp.'],
+  before:[
+   ['77 ou 78 apr. J.-C.','Tu deviens gouverneur de Bretagne. Tu soumets les Ordovices, au pays de Galles, puis l\'île de Mona.'],
+   ['79 à 81','Tes légions avancent jusqu\'à l\'isthme entre la Clyde et le Forth, où tu fais construire une ligne de forts.'],
+   ['81 ou 82','Tu soumets le sud-ouest de l\'Écosse et regardes vers l\'Irlande, que tu crois pouvoir conquérir avec une seule légion.'],
+   ['82 ou 83','Tu passes au nord du Forth, appuyé par ta flotte. Les Calédoniens attaquent de nuit le camp de la IXe légion ; tu arrives à temps pour les repousser.'],
+   ['Fin de l\'été 83','Après un hiver de préparatifs, les peuples du nord s\'unissent sous Calgacus. Tu marches contre eux jusqu\'au Mons Graupius. La date, 83 ou 84, est discutée.']],
+  stake:'Une victoire ici peut ouvrir tout le nord de l\'île à Rome. Une défaite, si loin de tes bases, mettrait ton armée en danger.',
+  facts:[
+   {t:'Victoire',d:'L\'armée calédonienne est brisée quand il lui reste moins de 30 % de ses hommes en ordre pendant 15 secondes. Tu as 10 minutes.'},
+   {t:'La pente',d:'Les Calédoniens chargent en descendant et voient loin. Tes cohortes qui montent la pente frappent moins fort. Le sol inégal du bas gêne leurs chars autant que ta cavalerie.'},
+   {t:'Les légions',d:'Comme Agricola, tu peux garder tes légions devant le camp et vaincre avec les seuls auxiliaires. Tacite y voit un choix : vaincre sans verser le sang romain.'}],
+  enemyTitle:'En face : l\'armée de Calgacus',
+  enemyCards:[
+   {k:'guerriers_caledoniens',n:'Guerriers calédoniens',c:'10 unités, plus de 30 000 h. selon Tacite',d:'Les peuples du nord, armés de longues épées sans pointe et de petits boucliers, rangés en gradins de la plaine au sommet.',s:'L\'élan de la charge en descente, et le nombre.',w:'Selon Tacite, leurs longues épées manquent de place dans une mêlée serrée. Ceux du sommet attendent : ils tenteront de te déborder.'},
+   {k:'chars_caledoniens',n:'Chars calédoniens',c:'3 unités',d:'Des chars légers qui vont et viennent entre les deux armées.',s:'Rapides en terrain plat.',w:'Sur le sol inégal, ils se renversent ou s\'empêtrent. Ta cavalerie peut les chasser.'},
+   {k:'celtes_frondeurs',n:'Frondeurs',c:'2 unités',d:'Des tireurs devant les premières lignes. Tacite décrit un échange de traits au début de la bataille.',s:'Ils usent tes cohortes à distance.',w:'Fragiles au contact.'},
+   {k:'celtes_cav_bretonne',n:'Cavaliers',c:'2 unités',d:'Quelques cavaliers sur les ailes.',s:'Mobiles.',w:'Peu nombreux et peu protégés face à ta cavalerie.'},
+   {k:'gen_calgacus',n:'Calgacus',c:'Le chef, sur la hauteur',d:'Selon Tacite, le plus distingué des chefs par sa naissance et son courage. Il a harangué ses guerriers avant la bataille.',s:'Il a réuni des peuples qui ne s\'étaient jamais unis.',w:'S\'il fuit, l\'alliance se défait.'}],
+  intel:['Les premières lignes calédoniennes sont dans la plaine, au pied de la colline. Les autres montent en gradins jusqu\'au sommet.','Leurs chars vont et viennent entre les deux armées.','Des guerriers tiennent aussi les deux éperons qui dominent tes flancs.','Calgacus se tient sur la hauteur.']
+ },
+ intro:{
+  map:{
+   from:{c:[-3,55.5],span:12}, to:{c:[-3,56.9],span:4},
+   labels:[{t:'MER DU NORD',lon:0.8,lat:57.2,k:'sea'},{t:'OCÉAN',lon:-7.6,lat:57.4,k:'sea'},{t:'CALÉDONIE',lon:-4.4,lat:57.6,k:'region'},
+    {t:'Eboracum',lon:-1.08,lat:53.96,k:'city',side:'player'},{t:'Inchtuthil',lon:-3.43,lat:56.54,k:'city',side:'player'},
+    {t:'Mons Graupius ?',lon:-2.6,lat:57.25,k:'target'}],
+   routes:[{side:'player',pts:[[-1.08,53.96],[-2.6,55.2],[-3.3,56.05],[-3.4,56.55],[-2.75,57.15]],dash:true},
+    {side:'player',pts:[[-1.6,55.6],[-2.3,56.3],[-1.9,57.0]],dash:true,phase:1}],
+   txt:['83 apr. J.-C. Gouverneur de Bretagne depuis six ans, Agricola pousse les légions toujours plus au nord, avec l\'appui de sa flotte.',
+    'Les peuples de Calédonie se sont unis sous Calgacus et l\'attendent sur une colline, le Mons Graupius. Le lieu exact n\'a jamais été retrouvé.']
+  },
+  scenes:[
+   {d:7,txt:'Fin de l\'été 83 apr. J.-C. Plus de 30 000 Calédoniens, selon Tacite, couvrent les pentes du Mons Graupius.',
+    cam:{tx:800,tz:380,yaw:0.25,pitch:1.1,dist:1500},fog:0,
+    labels:[{t:'Mons Graupius',x:800,y:40}],
+    units:[{type:'guerriers_caledoniens',side:'enemy',x:520,y:330,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:660,y:330,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:800,y:330,a:'S'},
+     {type:'guerriers_caledoniens',side:'enemy',x:940,y:330,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:1080,y:330,a:'S'},
+     {type:'guerriers_caledoniens',side:'enemy',x:730,y:240,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:870,y:240,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:800,y:150,a:'S'},
+     {type:'guerriers_caledoniens',side:'enemy',x:240,y:260,a:'S'},{type:'guerriers_caledoniens',side:'enemy',x:1360,y:260,a:'S'},{type:'gen_calgacus',side:'enemy',x:800,y:70,a:'S'}]},
+   {d:7,txt:'Devant ton camp, tu ranges les cohortes auxiliaires, Bataves et Tongres en tête, avec 3 000 cavaliers sur les ailes. Tu renvoies ton cheval et te places à pied devant les enseignes.',
+    cam:{tx:800,tz:620,yaw:-0.3,pitch:0.9,dist:1000},
+    labels:[{t:'Agricola',x:800,y:690,at:0.6}],
+    units:[{type:'auxiliaires',side:'player',x:1040,y:590,a:'N',from:[1040,820],dur:5},{type:'auxiliaires',side:'player',x:890,y:590,a:'N',from:[890,820],dur:5},
+     {type:'auxiliaires',side:'player',x:710,y:590,a:'N',from:[710,820],dur:5},{type:'auxiliaires',side:'player',x:560,y:590,a:'N',from:[560,820],dur:5},
+     {type:'archers_aux',side:'player',x:960,y:530,a:'N',from:[960,800],dur:5},{type:'archers_aux',side:'player',x:640,y:530,a:'N',from:[640,800],dur:5},
+     {type:'cav_auxiliaire',side:'player',x:1240,y:580,a:'N',from:[1100,820],dur:5},{type:'cav_auxiliaire',side:'player',x:360,y:580,a:'N',from:[500,820],dur:5},
+     {type:'gen_agricola',side:'player',x:800,y:660,a:'N'}]},
+   {d:8,txt:'Tes légions restent devant le rempart, et quatre escadrons de cavalerie attendent en réserve sur les côtés. Tu veux vaincre sans verser le sang romain.',
+    cam:{tx:800,tz:800,yaw:0.4,pitch:0.85,dist:950},
+    labels:[{t:'Camp romain',x:800,y:950},{t:'Réserve',x:250,y:830},{t:'Réserve',x:1350,y:830}],
+    units:[{type:'legionnaires',side:'player',x:650,y:860,a:'N'},{type:'legionnaires',side:'player',x:800,y:860,a:'N'},{type:'legionnaires',side:'player',x:950,y:860,a:'N'},
+     {type:'cav_auxiliaire',side:'player',x:250,y:770,a:'N'},{type:'cav_auxiliaire',side:'player',x:1350,y:770,a:'N'}]},
+   {d:8,txt:'Entre les armées, les chars calédoniens vont et viennent. Les éperons de la colline dominent tes deux ailes. À toi de commander.',
+    cam:{tx:800,tz:600,yaw:0,pitch:0.6,dist:820},
+    arrows:[{side:'enemy',pts:[[240,300],[260,520],[380,700]],dash:true},{side:'enemy',pts:[[1360,300],[1340,520],[1220,700]],dash:true}],
+    labels:[{t:'Éperon ouest',x:240,y:300},{t:'Éperon est',x:1360,y:300}],
+    units:[{type:'chars_caledoniens',side:'enemy',x:500,y:400,a:'S',from:[800,400],dur:6},{type:'chars_caledoniens',side:'enemy',x:800,y:400,a:'S',from:[1100,400],dur:6},
+     {type:'chars_caledoniens',side:'enemy',x:1100,y:400,a:'S',from:[500,400],dur:6}]}]
+ },
+ after:{
+  ref:'Selon Tacite, 360 hommes seulement sont tués du côté romain, contre 10 000 Calédoniens.',
+  ranks:{
+   decisive:'L\'armée de Calgacus est brisée et tes cohortes ont peu souffert. Tu as fait aussi bien qu\'Agricola.',
+   win:'Les Calédoniens fuient vers les montagnes. Ta victoire a coûté plus cher que celle d\'Agricola, mais le nord est ouvert.',
+   pyrrhic:'Calgacus est battu, mais ton armée est saignée, au bout du monde connu. L\'hiver approche.',
+   lose:'Tes lignes ont cédé au pied de la colline. Pour la prochaine fois : ne monte pas trop haut, et garde ta cavalerie de réserve pour ceux qui descendent des éperons.',
+   draw:'À la nuit, aucune des deux armées n\'est brisée. Les Calédoniens se retirent dans les montagnes.'},
+  win:{hist:true,t:'La suite, dans l\'histoire',i:'Agricola a vaincu Calgacus, comme dans l\'histoire. Voici ce qui s\'est passé ensuite.',
+   tl:[['83 apr. J.-C.','Les survivants se dispersent dans les montagnes. Selon Tacite, certains brûlent leurs propres maisons avant de fuir. L\'été finit : Agricola ramène son armée vers ses quartiers d\'hiver.'],
+    ['83 ou 84','Sa flotte fait le tour du nord de l\'île, ce qui confirme que la Bretagne est une île. Peu après, l\'empereur Domitien le rappelle à Rome. Il reçoit les ornements du triomphe, mais plus aucun commandement.'],
+    ['Vers 87','Rome retire une légion de Bretagne pour la guerre du Danube. La grande forteresse d\'Inchtuthil, à peine construite, est abandonnée et les Romains reculent vers le sud.'],
+    ['122','L\'empereur Hadrien fait bâtir un mur d\'une mer à l\'autre, bien au sud de la Calédonie.'],
+    ['Vers 142','Antonin le Pieux avance jusqu\'à un nouveau mur entre le Forth et la Clyde, abandonné une vingtaine d\'années plus tard. Le nord de l\'Écosse ne sera jamais romain.']],
+   n:'Tout le récit vient de Tacite, gendre d\'Agricola, qui écrit l\'éloge de son beau-père. Le lieu de la bataille n\'a jamais été retrouvé.'},
+  lose:{hist:false,t:'Et si Calgacus avait vaincu Agricola ?',i:'Une histoire possible, imaginée à partir de la situation de 83 apr. J.-C.',
+   tl:[['83 apr. J.-C.','Battue loin de ses bases, l\'armée d\'Agricola se replie vers ses forts du sud, harcelée par les Calédoniens. Les légions, si elles n\'ont pas été engagées, couvrent la retraite.'],
+    ['84','Domitien rappelle Agricola, comme dans l\'histoire, mais cette fois sur un échec. Rome aura bientôt besoin de ses légions sur le Danube, contre les Daces.'],
+    ['Les années suivantes','Rome abandonne plus tôt ses forts au nord du Forth. Les peuples du nord, enhardis, attaquent la frontière plus au sud.'],
+    ['La suite','Le nord de l\'île n\'a de toute façon jamais été conquis. Une défaite aurait surtout ramené plus tôt, et peut-être plus au sud, la frontière romaine.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'},
+  draw:{hist:false,t:'Et si la bataille était restée indécise ?',i:'Une histoire possible, imaginée à partir de la situation de 83 apr. J.-C.',
+   tl:[['83 apr. J.-C.','Les Calédoniens se retirent dans les montagnes à la nuit. Agricola tient le terrain, sans la victoire décisive qu\'il cherchait.'],
+    ['Automne 83','L\'hiver approche : il doit ramener ses troupes vers le sud.'],
+    ['La suite','Comme dans l\'histoire, Rome renonce quelques années plus tard au nord de l\'île, faute de légions.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'}
+ },
+ tips:['Ne lance pas tes cohortes trop haut sur la pente : combats au pied de la colline, là où les Calédoniens descendent vers toi.',
+  'Ta cavalerie des ailes chasse les chars. Ne la laisse pas s\'enfoncer dans la masse des guerriers : à Mons Graupius, elle s\'y est empêtrée.',
+  'Garde les escadrons de réserve pour les guerriers qui descendent des éperons. C\'est ainsi qu\'Agricola a gagné.']
+};

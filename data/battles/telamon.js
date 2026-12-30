@@ -1,0 +1,188 @@
+// Télamon, 225 av. J.-C. Campagne des Gaulois, bataille 2. Issue réelle : défaite gauloise.
+// Carte : la coalition gauloise est au centre-sud, déployée sur deux fronts (deploy élargi vers le nord, y 560 à 900).
+// Au nord, l'armée du consul Papus. Au sud-ouest arrive celle de l'autre consul, Atilius Regulus :
+// d'abord sa cavalerie, qui file prendre la colline (aile 'colline'), puis son infanterie, qui se range dans le dos des Gaulois.
+// La mer Tyrrhénienne ferme le bord ouest (`sea`), comme la côte d'Étrurie le long de laquelle marchaient les Gaulois.
+// Dans le jeu, le "devant" des Gaulois est tourné vers Papus ; dans l'histoire, Papus les suivait et Atilius venait au-devant.
+// Les textes évitent donc les points cardinaux et parlent de "devant" et "dans ton dos".
+(window.GAMEDATA=window.GAMEDATA||{troops:{},civs:[],battles:{},geo:null});
+GAMEDATA.battles.telamon={
+ id:'telamon', civ:'gaulois', order:3,
+ name:'Télamon', subtitle:'La grande invasion gauloise', date:'225 av. J.-C.', year:-225,
+ place:'Étrurie, près du cap Télamon', histOutcome:'lose',
+ sides:{player:{n:'Coalition gauloise',adj:'gaulois',pl:'Gaulois',adjfp:'gauloises',col:'#3f8a4a'},
+        enemy:{n:'Rome',adj:'romain',pl:'Romains',adjfp:'romaines',col:'#b8302a'}},
+ currency:'statères', budget:9500, maxUnits:20, duration:720,
+ general:'gen_aneroeste', enemyGeneral:'gen_papus',
+ recruit:['gesates','guerriers_gaulois','soldures','cav_gauloise','chars_gaulois','archers_gaulois'],
+ hist:[['gesates','regulier',3],['guerriers_gaulois','regulier',7],['soldures','veteran',1],['cav_gauloise','regulier',3],['chars_gaulois','regulier',2]],
+ recruitNote:'Une coalition de peuples gaulois : gésates venus des Alpes, guerriers boïens, insubres et taurisques, nobles à cheval et sur des chars. Selon Polybe, 50 000 fantassins et 20 000 cavaliers et chars.',
+ deploy:{x0:420,y0:560,x1:1480,y1:900},
+ formations:{historique:{n:'Deux fronts, selon Polybe',
+  d:'Les gésates nus face à Papus, les Insubres derrière eux. Dos à dos, les Boïens et les Taurisques font face à l\'armée qui arrive par la route. Chars et cavalerie sur les ailes.',
+  s:{gesates:[[650,640],[800,635],[950,640]],
+   guerriers_gaulois:[[700,705],[900,705],[560,830,Math.PI/2],[720,840,Math.PI/2],[880,840,Math.PI/2],[1040,830,Math.PI/2],[1200,820,Math.PI/2]],
+   soldures:[[800,770]],
+   cav_gauloise:[[500,720],[1120,700],[1300,780]],
+   chars_gaulois:[[520,630],[1090,630]],
+   gen_aneroeste:[[900,770]]}}},
+ weather:{fog:null},
+ map:{
+  palette:'cote',
+  hills:[[300,640,150,120,55],[800,200,450,110,18],[1400,700,150,160,30],[1500,250,140,140,25]],
+  rough:[[260,600,35],[340,700,30],[1450,300,45]],
+  forest:[[1340,500,70],[1500,880,60]],
+  marsh:[[200,260,80],[190,400,55]],
+  sea:{edge:'W',from:100}
+ },
+ enemy:[
+  // Armée de Papus, en trois lignes, face aux Gaulois
+  {type:'velites',exp:'regulier',x:640,y:440,a:'S',wing:'papus',form:'ligne'},
+  {type:'velites',exp:'regulier',x:960,y:440,a:'S',wing:'papus',form:'ligne'},
+  {type:'hastati',exp:'veteran',x:700,y:370,a:'S',wing:'papus',form:'ligne'},
+  {type:'hastati',exp:'veteran',x:900,y:370,a:'S',wing:'papus',form:'ligne'},
+  {type:'principes',exp:'veteran',x:700,y:300,a:'S',wing:'papus',form:'ligne'},
+  {type:'principes',exp:'veteran',x:900,y:300,a:'S',wing:'papus',form:'ligne'},
+  {type:'triarii',exp:'veteran',x:800,y:230,a:'S',wing:'papus',form:'ligne'},
+  {type:'socii',exp:'veteran',x:1080,y:350,a:'S',wing:'papus',form:'ligne'},
+  {type:'equites',exp:'regulier',x:480,y:340,a:'S',wing:'papus',form:'ligne'},
+  {type:'gen_papus',exp:'regulier',x:800,y:160,a:'S',wing:'papus'},
+  // Cavalerie d'Atilius : elle file prendre la colline
+  {type:'equites',exp:'regulier',x:300,y:625,a:'E',wing:'colline',form:'ligne'},
+  // Infanterie d'Atilius : elle se range dans le dos des Gaulois
+  {type:'velites',exp:'regulier',x:780,y:925,a:'N',wing:'regulus',form:'ligne'},
+  {type:'hastati',exp:'veteran',x:640,y:950,a:'N',wing:'regulus',form:'ligne'},
+  {type:'principes',exp:'veteran',x:900,y:955,a:'N',wing:'regulus',form:'ligne'},
+  {type:'socii',exp:'veteran',x:1060,y:950,a:'N',wing:'regulus',form:'ligne'},
+  {type:'hastati',exp:'veteran',x:1200,y:940,a:'N',wing:'regulus',form:'ligne'},
+  {type:'triarii',exp:'veteran',x:780,y:985,a:'N',wing:'regulus',form:'ligne'}],
+ wings:{
+  papus:{visible:true,advanceAt:100,behavior:'attack',advanceMsg:'Papus fait avancer ses légions. Les vélites courent en tête.',
+   intel:{t:'Armée de Papus, devant toi.',d:'Deux légions et leurs alliés, en trois lignes : vélites, hastati, principes, triarii en réserve. Le consul se tient derrière.'}},
+  colline:{visible:false,arriveAt:25,from:[220,1080],behavior:'defend',arriveMsg:'Des cavaliers romains surgissent par la route de la côte et galopent vers la colline.',
+   intel:{t:'Cavalerie d\'Atilius, vers la colline.',seen:'Des cavaliers romains tiennent la colline qui domine ton flanc et ton dos.',arr:'Des cavaliers montent vers la colline, sur ta gauche.',wait:'Un prisonnier l\'affirme : une seconde armée romaine arrive par la route de la côte. Sa cavalerie la précède.'}},
+  regulus:{visible:false,arriveAt:150,from:[300,1080],behavior:'attack',arriveMsg:'L\'infanterie d\'Atilius Regulus débouche dans ton dos et se range en bataille.',
+   intel:{t:'Infanterie d\'Atilius, dans ton dos.',seen:'Une légion et des alliés se rangent face à ton arrière.',arr:'Des colonnes romaines approchent par la route, dans ton dos.',wait:'L\'infanterie d\'Atilius marche encore derrière sa cavalerie.'}}},
+ generalWing:'papus',
+ bonusBreak:0.10,
+ objectives:[
+  {k:'inflict',frac:0.3,p:250,n:'Mettre hors de combat 30 % des Romains',mission:true},
+  {k:'escape',edge:'E',frac:0.3,p:350,n:'Rompre l\'étau : faire sortir au moins 30 % de l\'armée par l\'est, avec le butin',mission:true},
+  {k:'win',p:400,n:'Briser les deux armées romaines avant 12:00'},
+  {k:'general',p:100,n:'Garder Anéroeste en vie'},
+  {k:'killGeneral',p:100,n:'Mettre en fuite le consul Papus'}],
+ brief:{
+  kicker:'La grande invasion gauloise', title:'Pris entre deux armées',
+  lead:['Côte d\'Étrurie, 225 av. J.-C. Ton armée rentre vers la plaine du Pô, chargée du butin pris en Étrurie. Elle réunit Boïens, Insubres, Taurisques et gésates venus d\'au-delà des Alpes, sous les rois gésates Anéroeste et Concolitanos. Depuis plusieurs jours, l\'armée du consul Lucius Aemilius Papus la suit. Ce matin, tu as fait face pour la combattre.',
+   'Mais des cavaliers romains viennent d\'apparaître dans ton dos, sur la route de la côte, et montent vers une colline qui la domine. Un prisonnier affirme que ce n\'est pas Papus : c\'est l\'autre consul, Caius Atilius Regulus, débarqué de Sardaigne à Pise. Tu es pris entre deux armées.'],
+  before:[
+   ['232 av. J.-C.','Le tribun de la plèbe Caius Flaminius fait distribuer à des colons romains les terres prises aux Sénons sur l\'Adriatique. Les Gaulois de la plaine du Pô y voient une menace.'],
+   ['226','Boïens et Insubres s\'allient et appellent les gésates, des guerriers des Alpes et du Rhône qui se louent pour la guerre. Rome lève des troupes et recense les hommes de ses alliés.'],
+   ['225','La coalition franchit l\'Apennin et pille l\'Étrurie. Près de Faesulae, elle feint une retraite et écrase une armée romaine qui la poursuit.'],
+   ['225','Le consul Papus, venu de l\'Adriatique, arrive sur les lieux. Sur le conseil d\'Anéroeste, les Gaulois décident de rentrer chez eux avec leur butin, par la côte. Papus les suit.'],
+   ['225','L\'autre consul, Atilius Regulus, rappelé de Sardaigne, débarque à Pise et descend la côte. Près de Télamon, il tombe sur l\'avant-garde gauloise.']],
+  stake:'Tu rentres d\'un raid immense, chargé de butin. Si tu brises les Romains ici, Rome perd les deux armées consulaires de l\'année. Sinon, sauve ce qui peut l\'être : dans l\'histoire, presque personne n\'est rentré.',
+  facts:[
+   {t:'Ta mission',d:'Prise entre deux armées consulaires, la coalition a été presque anéantie. Mets hors de combat au moins 30 % des Romains, puis romps l\'étau : fais sortir au moins 30 % de ton armée par l\'intérieur des terres, sur ta droite, vers la route du Pô. Briser les deux armées reste possible, en bonus.'},
+   {t:'Les gésates',d:'Ils combattent nus au premier rang : un choc terrible, mais aucune protection contre les javelots des vélites.'},
+   {t:'La colline',d:'Elle domine ton flanc et ton dos. La tenir à la fin rapporte des points, et sa cavalerie peut charger qui se bat en contrebas.'}],
+  enemyTitle:'En face : deux armées consulaires',
+  enemyCards:[
+   {k:'velites',c:'3 unités, environ 1 200 par légion',d:'Les plus jeunes soldats, armés de javelots, en tête de chaque armée.',s:'Leurs volées font des ravages dans des rangs sans armure.',w:'Fragiles au corps à corps : ta cavalerie et tes chars les dispersent.'},
+   {k:'hastati',c:'4 unités',d:'Première ligne de la légion. Ils lancent le pilum juste avant le choc, puis combattent à l\'épée.',s:'Bien protégés par un grand bouclier long.',w:'Si la première ligne cède, ils reculent entre les rangs des principes.'},
+   {k:'principes',c:'3 unités',d:'Deuxième ligne, des hommes dans la force de l\'âge.',s:'Ils relèvent les hastati et tiennent longtemps.',w:'Lents à manœuvrer de flanc.'},
+   {k:'triarii',c:'2 unités, une dans chaque armée',d:'Vétérans de réserve armés de la lance.',s:'Très solides, surtout contre la cavalerie et les chars.',w:'Peu nombreux.'},
+   {k:'socii',c:'2 unités',d:'Les alliés latins et italiens, aussi nombreux que les légionnaires.',s:'Une infanterie de ligne fiable.',w:'Un peu moins solide que les légions.'},
+   {k:'equites',c:'2 unités',d:'Cavalerie romaine et alliée. Une partie précède Atilius et file vers la colline.',s:'Rapide, elle cherche tes flancs.',w:'Peu nombreuse face à ta cavalerie.'},
+   {k:'gen_papus',c:'Consul, avec la première armée',d:'Lucius Aemilius Papus, consul en 225 av. J.-C. Il suit ta coalition depuis plusieurs jours sans risquer la bataille.',s:'Prudent, il garde ses triarii en réserve.',w:'S\'il fuit, son armée vacille.'}],
+  intel:['Devant toi, Papus a rangé ses légions en trois lignes, les vélites en avant.',
+   'Des cavaliers romains montent vers la colline, à ta gauche, sur la route de la côte. L\'infanterie d\'Atilius suit, encore hors de vue.',
+   'Tes gésates veulent combattre nus au premier rang, comme le veut leur coutume.',
+   'Le butin est gardé à l\'écart. Ta coalition est plus nombreuse que chacune des deux armées, mais pas que les deux réunies.']
+ },
+ intro:{
+  map:{
+   from:{c:[11.0,43.6],span:9}, to:{c:[11.2,42.65],span:1.6},
+   labels:[
+    {t:'MER TYRRHÉNIENNE',lon:10.0,lat:42.3,k:'sea'},{t:'MER ADRIATIQUE',lon:13.9,lat:43.9,k:'sea',z:'far'},
+    {t:'PLAINE DU PÔ',lon:10.4,lat:45.1,k:'region',z:'far'},{t:'ÉTRURIE',lon:11.5,lat:43.2,k:'region'},
+    {t:'Mediolanum',lon:9.19,lat:45.46,k:'city',side:'player',z:'far'},{t:'Rome',lon:12.48,lat:41.89,k:'city',side:'enemy',z:'far'},
+    {t:'Ariminum',lon:12.57,lat:44.06,k:'city',side:'enemy',z:'far'},{t:'Pise',lon:10.4,lat:43.72,k:'city'},
+    {t:'Faesulae',lon:11.29,lat:43.81,k:'city',z:'far'},{t:'Clusium',lon:11.95,lat:43.02,k:'city'},
+    {t:'Télamon',lon:11.17,lat:42.56,k:'target'}],
+   routes:[{side:'player',pts:[[9.19,45.46],[10.3,44.6],[11.0,44.1],[11.29,43.81],[11.9,43.1],[11.6,42.8],[11.25,42.62]]},
+    {side:'enemy',pts:[[12.57,44.06],[12.2,43.5],[11.95,43.05],[11.6,42.78],[11.32,42.64]],phase:1},
+    {side:'enemy',pts:[[9.4,41.2],[9.9,42.6],[10.3,43.65],[10.5,43.35],[10.9,42.9],[11.12,42.62]],dash:true,phase:1}],
+   txt:['225 av. J.-C. Une coalition de Gaulois de la plaine du Pô et de gésates venus des Alpes franchit l\'Apennin et pille l\'Étrurie.',
+    'Sur le chemin du retour, le long de la côte, elle se retrouve près du cap Télamon entre deux armées consulaires : l\'une la suit, l\'autre arrive de Pise.']
+  },
+  scenes:[
+   {d:7,txt:'La route de la côte, près du cap Télamon. Ta coalition s\'arrête, chargée de butin. Une colline domine la route.',
+    cam:{tx:800,tz:600,yaw:0.2,pitch:1.15,dist:1500},
+    labels:[{t:'La colline',x:300,y:540,s:22,lift:30,at:0.3},{t:'La route de la côte',x:600,y:990,s:18,at:0.5}]},
+   {d:7,txt:'Devant toi, l\'armée du consul Papus, qui te suit depuis des jours, se range en trois lignes.',
+    cam:{tx:800,tz:330,yaw:-0.1,pitch:0.7,dist:950},
+    units:[
+     {type:'velites',side:'enemy',x:640,y:440,a:'S',from:[640,-60],dur:5},{type:'velites',side:'enemy',x:960,y:440,a:'S',from:[960,-60],dur:5},
+     {type:'hastati',side:'enemy',x:700,y:370,a:'S',from:[700,-60],dur:5.5},{type:'hastati',side:'enemy',x:900,y:370,a:'S',from:[900,-60],dur:5.5},
+     {type:'principes',side:'enemy',x:700,y:300,a:'S',from:[700,-60],dur:5.5},{type:'principes',side:'enemy',x:900,y:300,a:'S',from:[900,-60],dur:5.5},
+     {type:'triarii',side:'enemy',x:800,y:230,a:'S',from:[800,-60],dur:5},{type:'socii',side:'enemy',x:1080,y:350,a:'S',from:[1080,-60],dur:5.5},
+     {type:'equites',side:'enemy',x:480,y:340,a:'S',from:[480,-60],dur:4},{type:'gen_papus',side:'enemy',x:800,y:160,a:'S',from:[800,-60],dur:4}]},
+   {d:7,txt:'Dans ton dos arrive l\'autre consul, Atilius Regulus. Ses cavaliers foncent vers la colline.',
+    cam:{tx:420,tz:760,yaw:0.55,pitch:0.5,dist:650},
+    arrows:[{side:'enemy',pts:[[230,1040],[260,850],[295,680]],dash:true}],
+    labels:[{t:'Cavalerie d\'Atilius',x:330,y:560,s:20,lift:30,at:0.4}],
+    units:[{type:'equites',side:'enemy',x:300,y:625,a:'E',from:[220,1080],dur:5}]},
+   {d:8,txt:'Les rois rangent l\'armée sur deux fronts : les gésates nus face à Papus, Boïens et Taurisques face à Atilius. À toi de commander.',
+    cam:{tx:800,tz:700,yaw:0.05,pitch:0.62,dist:850},
+    labels:[{t:'Gésates',x:800,y:590,s:20,lift:20,at:0.5},{t:'Boïens et Taurisques',x:880,y:900,s:20,lift:10,at:0.6}],
+    units:[
+     {type:'gesates',side:'player',x:650,y:640,a:'N',at:0.8},{type:'gesates',side:'player',x:800,y:635,a:'N',at:1.1},{type:'gesates',side:'player',x:950,y:640,a:'N',at:1.4},
+     {type:'guerriers_gaulois',side:'player',x:700,y:705,a:'N',at:1.7},{type:'guerriers_gaulois',side:'player',x:900,y:705,a:'N',at:2},
+     {type:'guerriers_gaulois',side:'player',x:560,y:830,a:'S',at:2.3},{type:'guerriers_gaulois',side:'player',x:720,y:840,a:'S',at:2.6},
+     {type:'guerriers_gaulois',side:'player',x:880,y:840,a:'S',at:2.9},{type:'guerriers_gaulois',side:'player',x:1040,y:830,a:'S',at:3.2},
+     {type:'guerriers_gaulois',side:'player',x:1200,y:820,a:'S',at:3.5},{type:'soldures',side:'player',x:800,y:770,a:'N',at:3.8},
+     {type:'chars_gaulois',side:'player',x:520,y:630,a:'N',at:4.1},{type:'chars_gaulois',side:'player',x:1090,y:630,a:'N',at:4.4},
+     {type:'cav_gauloise',side:'player',x:500,y:720,a:'N',at:4.7},{type:'cav_gauloise',side:'player',x:1120,y:700,a:'N',at:5},
+     {type:'cav_gauloise',side:'player',x:1300,y:780,a:'N',at:5.3},{type:'gen_aneroeste',side:'player',x:900,y:770,a:'N',at:5.6}]}
+  ]
+ },
+ after:{
+  ref:'Selon Polybe, 40 000 Gaulois furent tués et au moins 10 000 faits prisonniers, dont le roi Concolitanos.',
+  ranks:{
+   decisive:'Les deux armées consulaires sont brisées et ta coalition est presque intacte. Tu as réussi ce que les rois gaulois n\'ont pas su faire : vaincre sur deux fronts à la fois.',
+   win:'Les Romains sont en fuite et la route du Pô est libre. Tes pertes sont lourdes, mais la coalition rentre avec son butin.',
+   pyrrhic:'Tu as vaincu, mais ta coalition sort saignée de la bataille. Les gésates parleront de rentrer chez eux, et Rome lèvera de nouvelles légions.',
+   lose:'Ta coalition a cédé, prise entre deux armées. C\'est l\'issue réelle de Télamon. Pour la prochaine fois : prends la colline tôt et ne laisse pas les vélites user tes gésates.',
+   draw:'Aucune armée n\'a été brisée avant la nuit. Dans l\'histoire, la cavalerie romaine, maîtresse de la colline, chargea le flanc gaulois et décida la bataille.'},
+  win:{hist:false,t:'Et si la coalition avait gagné à Télamon ?',i:'Une histoire possible, imaginée à partir de la situation de 225 av. J.-C.',
+   tl:[['225 av. J.-C.','Les deux armées consulaires battues, la coalition rentre dans la plaine du Pô avec son butin et des milliers de prisonniers.'],
+    ['224','Rome lève de nouvelles légions. Selon Polybe, elle peut compter, avec ses alliés, sur plus de 700 000 fantassins et 70 000 cavaliers. Les gésates, payés, rentrent sans doute chez eux.'],
+    ['Les années suivantes','La conquête de la Gaule cisalpine est retardée. Sans colonies sur le Pô, la frontière nord de Rome reste ouverte.'],
+    ['218','Quand Hannibal descend des Alpes, il trouve une Gaule cisalpine invaincue et des alliés gaulois plus nombreux encore. La guerre en Italie aurait pu tourner plus mal pour Rome.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'},
+  mission:{hist:true,t:'La suite, dans l\'histoire',txt:'Une part de la coalition a rompu l\'étau et repris la route du nord avec son butin. Dans l\'histoire, selon Polybe, 40 000 Gaulois sont tués et 10 000 pris, et Anéroeste s\'enfuit avec quelques fidèles avant de se donner la mort.',i:'Tu as fait mieux que l\'histoire. Voici ce qui s\'est passé ensuite.',
+   tl:[['225 av. J.-C.','Anéroeste s\'enfuit avec quelques fidèles et se donne la mort. Concolitanos est capturé. Atilius Regulus a été tué au début du combat, en disputant la colline ; sa tête a été portée aux rois gaulois.'],
+    ['224','Les consuls de l\'année portent la guerre chez les Boïens, qui se soumettent.'],
+    ['223','Le consul Caius Flaminius bat les Insubres au-delà du Pô.'],
+    ['222','À Clastidium, le consul Marcus Claudius Marcellus tue de sa main le chef gaulois Viridomaros. Mediolanum, la ville des Insubres, est prise.'],
+    ['218','Rome fonde les colonies de Plaisance et de Crémone sur le Pô. La même année, Hannibal franchit les Alpes ; Boïens et Insubres se soulèvent pour le rejoindre.']],
+   n:'Polybe juge habile la disposition gauloise sur deux fronts. Mais il note que les boucliers gaulois, trop petits, protégeaient mal des javelots, et que les gésates nus en furent les premières victimes.'},
+  lose:{hist:true,t:'La suite, dans l\'histoire',i:'Tu as perdu, comme la coalition gauloise en 225 av. J.-C. Voici ce qui s\'est passé ensuite.',
+   tl:[['225 av. J.-C.','Anéroeste s\'enfuit avec quelques fidèles et se donne la mort. Concolitanos est capturé. Atilius Regulus a été tué au début du combat, en disputant la colline ; sa tête a été portée aux rois gaulois.'],
+    ['224','Les consuls de l\'année portent la guerre chez les Boïens, qui se soumettent.'],
+    ['223','Le consul Caius Flaminius bat les Insubres au-delà du Pô.'],
+    ['222','À Clastidium, le consul Marcus Claudius Marcellus tue de sa main le chef gaulois Viridomaros. Mediolanum, la ville des Insubres, est prise.'],
+    ['218','Rome fonde les colonies de Plaisance et de Crémone sur le Pô. La même année, Hannibal franchit les Alpes ; Boïens et Insubres se soulèvent pour le rejoindre.']],
+   n:'Polybe juge habile la disposition gauloise sur deux fronts. Mais il note que les boucliers gaulois, trop petits, protégeaient mal des javelots, et que les gésates nus en furent les premières victimes.'},
+  draw:{hist:false,t:'Et si la bataille était restée indécise ?',i:'Une histoire possible, imaginée à partir de la situation de 225 av. J.-C.',
+   tl:[['225 av. J.-C.','La coalition se dégage à la nuit et remonte vers le nord, en abandonnant une partie de son butin.'],
+    ['224','Rome prépare tout de même la conquête de la plaine du Pô, mais doit d\'abord remplacer ses pertes.'],
+    ['La suite','Une autre bataille, sans doute sur le Pô, aurait tranché. Rome disposait de bien plus d\'hommes que les Gaulois.']],
+   n:'Ce scénario est une hypothèse, pas un fait historique.'}
+ },
+ tips:['Ne te laisse pas enfermer : quand l\'armée d\'Atilius arrive dans ton dos, fais filer tes unités encore en ordre vers la sortie, sur ta droite, chars et cavalerie en couverture.',
+  'Prends la colline tôt avec ta cavalerie ou tes chars : dans l\'histoire, celui qui la tenait a pu charger le flanc de l\'autre.',
+  'Ne laisse pas tes gésates attendre sous les javelots des vélites : fais-les charger vite, avec les guerriers derrière eux.',
+  'Garde une réserve mobile pour l\'armée qui arrive dans ton dos, vers 2:30.']
+};
