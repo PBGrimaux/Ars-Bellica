@@ -1,0 +1,6 @@
+tests/shots/
+tests/backup_*
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
